@@ -19,15 +19,23 @@ header a:hover li{
 	color:red;
 	}
 header {
-    display: inline-block;
-	margin: 0;
-    clear: both;
-    width:100%;
-	}
-header img {
-    float: left;
-	width:40%;
-	}
+    width: 100%;
+    background-color: #000;
+}
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    flex-wrap: nowrap;
+}
+.top-bar__logo {
+    height: 48px !important;
+    width: auto !important;
+    flex-shrink: 0;
+    float: none !important;
+    clear: none !important;
+}
 
 	
 /*fonts*/
@@ -89,19 +97,31 @@ a {
 	width:3%;
 	}
 
+html {
+    background-color: #000000;
+}
 body {
     background-color: #000000;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
 }
 /*main*/
 #main {
     display: inline-block;
     background-color:#000000;
-    margin:20px;
+    margin:0;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
 }
 #content {
     display: inline-block;
     background-color:#000000;
-    margin: 20px;
+    margin: 0;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
 }
 /*main video, petition, update*/
 #petition {
@@ -162,6 +182,9 @@ body {
     width:100%;
 	
 	}
+h1, h2, h3, h4, h5, h6, p {
+	color: #ffffff;
+}
 #video h3{
 	color:#FF0000;
 	background-color:#000000;
@@ -177,7 +200,60 @@ body {
 footer {
     background-color: #000000;
     font-family:"Lato", sans-serif;
-    
+}
+
+/* Sidebar Navigation */
+.bottom-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 72px;
+    background: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 0;
+    z-index: 1000;
+}
+.bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #666;
+    text-decoration: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    transition: color 0.2s, background 0.2s;
+    width: 60px;
+    padding: 10px 4px;
+    border-radius: 12px;
+    text-align: center;
+}
+.bottom-nav__item svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+}
+.bottom-nav__item:hover,
+.bottom-nav__item.active {
+    color: #ffffff;
+    background: rgba(255,255,255,0.08);
+}
+.bottom-nav__item span {
+    font-size: 9px;
+    color: inherit;
+}
+/* Push main content to the right of the sidebar */
+#main {
+    margin-left: 72px !important;
 }	
 /*responsive*/
 /*Desktop and laptop*/
